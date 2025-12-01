@@ -1,0 +1,69 @@
+
+@import url('common.css');
+
+.services {
+    margin-top: 20px;
+}
+.services-intro h2 {
+    font-weight: 800; /* Đậm hơn */
+    font-family: 'Arial', sans-serif; /* Chọn font chữ chuyên nghiệp */
+}
+.services-intro p {
+    font-weight: 600; /* Đậm hơn bình thường */
+    font-family: 'Roboto', sans-serif; /* Font hiện đại */
+}
+
+.services h2 {
+    font-size: 2.5rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.services ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.services ul li {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #555;
+}
+.card-img-top {
+    width: 100%; /* Chiếm toàn bộ chiều rộng của card */
+    height: 200px; /* Chiều cao cố định */
+    object-fit: cover; /* Cắt ảnh để phù hợp kích thước */
+    border-radius: 8px; /* Bo góc cho ảnh (tùy chọn) */
+}
+.shrink-text {
+    transition: font-size 0.3s ease-in-out;
+}
+
+.footer-text {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 10%;
+    font-size: 20px;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.left-text, .right-text {
+    position: relative;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    opacity: 0; /* Ban đầu ẩn chữ */
+}
+
+.left-text {
+    transform: translateX(-50px); /* Ban đầu lệch trái */
+}
+
+.right-text {
+    transform: translateX(50px); /* Ban đầu lệch phải */
+}
+

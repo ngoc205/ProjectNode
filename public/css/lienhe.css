@@ -1,0 +1,67 @@
+
+.contact-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+.contact-container h2, 
+.contact-container h3 {
+    color: #333;
+}
+
+
+section ul li, section ol li {
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background-color: #343a40;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #ffc107;
+}
+
+.faq-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.customer-feedback-video {
+    text-align: center;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(100px); /* Ban đầu đẩy xuống */
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    visibility: hidden;
+}
+
+.feedback-video {
+    width: 50%; /* Điều chỉnh kích thước video */
+    max-width: 600px;
+    border-radius: 5%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.background-video {
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+#myVideo {
+    position: relative;
+    z-index: 0 !important;
+}
+
+
+footer .social-icons a {
+    margin-bottom: 0.5rem;
+}
+
+footer .contact h2, 
+footer .contact h4 {
+    color: #fff;
+}

@@ -1,0 +1,412 @@
+
+header {
+    background-color: #FF0000;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.banner-slideshow {
+    position: relative;
+    width:100%;
+    height: 700px;
+    overflow: hidden;
+}
+
+.banner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: fade 9s infinite;
+    transition: opacity 2s ease-in-out;
+    z-index: 0;
+}
+
+.banner:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.banner:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.banner:nth-child(3) {
+    animation-delay: 6s;
+}
+
+@keyframes fade {
+    0%, 30% {
+        opacity: 1;
+        z-index: 1;
+    }
+    33.33%, 100% {
+        opacity: 0;
+        z-index: 0;
+    }
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes slide {
+    0%, 33.33% {
+        opacity: 1;
+    }
+    33.34%, 100% {
+        opacity: 0;
+    }
+}
+
+
+.container {
+ width: 100%;
+  max-width: 1400px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+h2 {
+font-size: 2rem;
+margin-bottom: 20px;
+}
+
+.category {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+justify-items: center;
+align-items: center;
+}
+
+.image-container {
+width: 100%;
+max-width: 250px;
+text-align: center;
+}
+
+.image-container img {
+width: 100%;
+height: auto;
+border-radius: 8px;
+transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.image-container\:hover img {
+transform: scale(1.05); 
+opacity : 0.8; /* Giảm độ mờ khi hover \*/
+}
+
+@keyframes fade-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.image-container img:hover {
+  animation: fade-blink 1s ease-in-out infinite;
+}
+
+.button:hover {
+  animation: fade-blink-button 1s ease-in-out infinite;
+}
+
+
+.button-container {
+text-align: center;
+}
+
+.button {
+background-color: #7e0404;
+margin-top: 10px;
+display: block;
+color: white;
+padding: 10px 20px;
+text-decoration: none;
+border-radius: 5px;
+font-weight: bold;
+transition: background-color 0.3s ease;
+}
+
+.button\:hover {
+background-color: #7e0404;
+}
+  
+@keyframes fade-blink-button {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.button:hover {
+  animation: fade-blink-button 1s ease-in-out infinite;
+}
+
+
+.ke{
+    width: 550px;
+    height: 5px;
+    background-color: red;
+    display: inline-block;
+}
+.inline{
+    display: inline;
+    font-size: 40px;
+}
+
+.why-choose {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.why-choose h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.why-choose .features img {
+    max-width: 150px;
+    height: auto;
+}
+
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cột */
+    gap: 20px; /* khoảng cách giữa các ô */
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f8f8f8;
+}
+.features img {
+    max-width: 100px;
+    height: auto;
+    margin: 0 auto 10px;
+}
+.features h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.button-green {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    text-decoration: none;
+}
+header {
+    background-color:white;
+    color:black;
+    font-size: medium;
+    padding: 10px 0;
+}
+body{
+    background-color: #ccc;
+}
+
+
+.navbar{
+    background-color:#7e0404;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 0;
+    width: 100%;
+    color: #7e0404;
+    padding: 10px 0;
+    text-align: center;
+    z-index: 10000;
+    position: sticky; /* Thêm dòng này */
+    top: 0; /* Đảm bảo navbar luôn dính ở đầu */
+    position: fixed;
+    align-self: flex-start;
+    height: auto;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color:black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    background-color:#7e0404;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 5px; /* Khoảng cách giữa Đăng Nhập và Đăng Ký */
+    margin-left: 2px;
+}
+
+.login {
+    color: white;
+    font-weight: bold;
+    border: 1px solid white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.login:hover {
+    background-color: white;
+    color: #333;
+    transition: 0.3s;
+}
+
+/* Thiết kế cho Đăng Ký */
+.signup {
+    color: #FF4500; /* Màu sắc nổi bật cho Đăng Ký */
+    background-color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #FF4500;
+    text-decoration: none;
+}
+
+.signup:hover {
+    background-color: #FF4500;
+    color: white;
+    transition: 0.3s;
+}
+
+h3 {
+    color: #333;
+}
+
+.sale-title {
+    font-size: 2.5rem;  /* hoặc 3rem nếu bạn muốn to hơn nữa */
+    color: #7e0404;     /* màu chủ đạo J&T */
+    text-align: center;
+    margin-top: 40px;
+    font-weight: bold;
+}
+
+.sale-description {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* giữ 3 cột */
+    gap: 20px; /* Khoảng cách giữa các ô */
+  padding: 20px; /* Khoảng cách bên trong container */
+}
+
+.grid-item {
+     min-height: 300px;
+    padding: 10px; /* tăng padding bên trong mỗi ô */
+    font-size: 1.1rem; /* tăng kích thước chữ */
+    transition: transform 0.3s ease;
+    align-items: center; /* căn giữa theo chiều ngang */
+    justify-content: space-between; /* hoặc center nếu muốn mọi thứ vào giữa */
+}
+
+.grid-item img {
+border-radius: 10px;
+width: 100%;
+ height: 200px;
+height: auto;
+}
+.grid-item:hover {
+ transform: translateY(-10px) scale(1.05); 
+}
+form {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+input, textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #9f3f0c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #9f3f0c;
+    border-radius: 5px;
+}
+
+.grid-item a.button {
+    display: inline-block;
+    margin: 10px auto 0 auto; /* căn giữa theo chiều ngang */
+    text-align: center;
+}
+
+
+footer {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    width: 100%;
+    bottom: 0;
+    text-align: center;
+}
+
+.social-media a {
+    color: white;
+    margin: 0 10px;
+}
+.social-icons a {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.contact {
+    padding: 50px 0;
+}
+
+.contact h2 {
+    margin-bottom: 30px;
+}
+
+.contact p {
+    font-size: 18px;
+}
+

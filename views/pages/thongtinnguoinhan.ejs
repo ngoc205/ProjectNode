@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thông Tin Người Nhận - J&T Express</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/menu.css">
+
+  <style>
+    body { background-color: white; }
+    #map-container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px 0; }
+    #map { height: 500px; }
+    .cost-card-gradient {
+      margin-top: 20px;
+      padding: 20px 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg,rgb(171, 20, 4),rgb(113, 23, 9));
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.6rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(221, 36, 118, 0.3);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    .cost-card-gradient.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .cost-card-gradient span {
+      font-size: 1.8rem;
+      color: #ffe600;
+      font-weight: bold;
+    }
+    input[type="text"], textarea {
+      background-color: #f1f1f1;
+      border: 1px solid #ddd;
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    input[type="text"]:focus, textarea:focus {
+      background-color: #e0e9f4;
+      border-color: #a3c9f1;
+    }
+  </style>
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="form-container">
+  <h2>Vui lòng điền đầy đủ thông tin dưới đây để chúng tôi có thể giao hàng cho bạn.</h2>
+
+  <% if (status === "success") { %>
+      <p style="color:green;">Đơn hàng đã được gửi thành công!</p>
+  <% } else if (status === "fail") { %>
+      <p style="color:red;">Đã có lỗi xảy ra khi gửi đơn hàng. Vui lòng thử lại!</p>
+  <% } %>
+
+  <form method="POST" action="/order/create">
+    <label>Họ và Tên Người Gửi:</label>
+    <input type="text" name="sender_name" placeholder="Người gửi" required>
+    <input type="text" name="sender_phone" placeholder="SĐT người gửi" required>
+
+    <label>Họ và Tên Người Nhận:</label>
+    <input type="text" name="receiver_name" placeholder="Người nhận" required>
+    <input type="text" name="receiver_phone" placeholder="SĐT người nhận" required>
+
+    <!-- Tọa độ -->
+    <input type="hidden" id="pickup_lat" name="pickup_lat">
+    <input type="hidden" id="pickup_lng" name="pickup_lng">
+    <input type="hidden" id="delivery_lat" name="delivery_lat">
+    <input type="hidden" id="delivery_lng" name="delivery_lng">
+
+    <label>Điểm lấy hàng:</label>
+    <input type="text" id="pickup_location" name="pickup_address" placeholder="Nhập địa chỉ lấy hàng" required onfocus="setMode('pickup')">
+    <button type="button" onclick="geocodeAddress(document.getElementById('pickup_location').value, 'pickup')" class="btn btn-secondary mb-2">Tìm trên bản đồ</button>
+
+    <label>Điểm giao hàng:</label>
+    <input type="text" id="delivery_location" name="delivery_address" placeholder="Nhập địa chỉ giao hàng" required onfocus="setMode('delivery')">
+    <button type="button" onclick="geocodeAddress(document.getElementById('delivery_location').value, 'delivery')" class="btn btn-secondary mb-2">Tìm trên bản đồ</button>
+
+    <label>Chi Tiết Kiện Hàng:</label>
+    <textarea name="package_details" placeholder="Chi tiết kiện hàng" required></textarea>
+
+    <button type="submit" name="create_order" class="btn btn-primary">Gửi Đơn Hàng</button>
+  </form>
+
+  <div id="cost_display" class="cost-card-gradient"></div>
+  <div id="loading_spinner" class="loading-spinner" style="display:none;"></div>
+
+  <div id="map-container">
+    <div id="map"></div>
+  </div>
+</div>
+
+<footer>
+  <section id="contact" class="contact bg-dark text-light py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Liên Hệ Với Chúng Tôi</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h4>Thông tin liên hệ</h4>
+          <p><strong>Địa chỉ:</strong> 228 Minh Khai, Quận Hai Bà Trưng, TP. Hà Nội</p>
+          <p><strong>Email:</strong> contact@j&thanoitmdt.com</p>
+          <p><strong>Điện thoại:</strong> +84 123 456 789</p>
+        </div>
+        <div class="col-md-6">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="social-icons">
+            <a href="#" class="btn btn-outline-light btn-lg me-2">Facebook</a>
+            <a href="#" class="btn btn-outline-light btn-lg me-2">Instagram</a>
+            <a href="#" class="btn btn-outline-light btn-lg me-2">YouTube</a>
+            <a href="mailto:contact@j&thanoitmdt.com" class="btn btn-outline-light btn-lg">Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  var map = L.map('map').setView([16.047079, 108.206230], 6);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  var pickupMarker, deliveryMarker;
+  var mode = '';
+
+  function setMode(selectedMode) {
+    mode = selectedMode;
+  }
+
+  map.on('click', function(e) {
+    var lat = e.latlng.lat;
+    var lng = e.latlng.lng;
+
+    if (mode === 'pickup') {
+      if (pickupMarker) map.removeLayer(pickupMarker);
+      pickupMarker = L.marker([lat, lng]).addTo(map).bindPopup('Điểm lấy hàng').openPopup();
+      document.getElementById('pickup_location').value = lat + ', ' + lng;
+      document.getElementById('pickup_lat').value = lat;
+      document.getElementById('pickup_lng').value = lng;
+    } else if (mode === 'delivery') {
+      if (deliveryMarker) map.removeLayer(deliveryMarker);
+      deliveryMarker = L.marker([lat, lng]).addTo(map).bindPopup('Điểm giao hàng').openPopup();
+      document.getElementById('delivery_location').value = lat + ', ' + lng;
+      document.getElementById('delivery_lat').value = lat;
+      document.getElementById('delivery_lng').value = lng;
+    }
+
+    updateCost();
+  });
+
+  function geocodeAddress(address, selectedMode) {
+    var url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        if (data.length > 0) {
+          var lat = parseFloat(data[0].lat);
+          var lon = parseFloat(data[0].lon);
+
+          if (selectedMode === 'pickup') {
+            if (pickupMarker) map.removeLayer(pickupMarker);
+            pickupMarker = L.marker([lat, lon]).addTo(map).bindPopup('Điểm lấy hàng').openPopup();
+            document.getElementById('pickup_location').value = address;
+            document.getElementById('pickup_lat').value = lat;
+            document.getElementById('pickup_lng').value = lon;
+          } else if (selectedMode === 'delivery') {
+            if (deliveryMarker) map.removeLayer(deliveryMarker);
+            deliveryMarker = L.marker([lat, lon]).addTo(map).bindPopup('Điểm giao hàng').openPopup();
+            document.getElementById('delivery_location').value = address;
+            document.getElementById('delivery_lat').value = lat;
+            document.getElementById('delivery_lng').value = lon;
+          }
+
+          map.setView([lat, lon], 14);
+          updateCost();
+        } else {
+          alert("Không tìm thấy địa chỉ.");
+        }
+      });
+  }
+
+  function updateCost() {
+    var pickupLat = parseFloat(document.getElementById('pickup_lat').value);
+    var pickupLng = parseFloat(document.getElementById('pickup_lng').value);
+    var deliveryLat = parseFloat(document.getElementById('delivery_lat').value);
+    var deliveryLng = parseFloat(document.getElementById('delivery_lng').value);
+
+    if (isNaN(pickupLat) || isNaN(pickupLng) || isNaN(deliveryLat) || isNaN(deliveryLng)) {
+      return;
+    }
+
+    document.getElementById('cost_display').classList.remove('active');
+    document.getElementById('loading_spinner').style.display = 'block';
+
+    setTimeout(function() {
+      var R = 6371;
+      var dLat = (deliveryLat - pickupLat) * Math.PI / 180;
+      var dLng = (deliveryLng - pickupLng) * Math.PI / 180;
+      var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(pickupLat * Math.PI / 180) * Math.cos(deliveryLat * Math.PI / 180) *
+              Math.sin(dLng/2) * Math.sin(dLng/2);
+      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      var distance = R * c;
+
+      var cost = distance * 10000;
+
+      document.getElementById('loading_spinner').style.display = 'none';
+
+      var costDisplay = document.getElementById('cost_display');
+      costDisplay.innerHTML = `🚚 GIÁ CƯỚC PHẢI THANH TOÁN: <br><span>${cost.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} VNĐ</span>`;
+      costDisplay.classList.add('active');
+    }, 800);
+  }
+</script>
+
+</body>
+</html>

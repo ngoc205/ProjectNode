@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/lienhe.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <title>J&T Express - Liên Hệ</title>
+</head>
+
+<body>
+    <%- include("../partials/navbar"); %>
+
+    <div class="container contact-container mt-5">
+
+        <section id="customer-support" class="mt-5">
+            <h3>Hỗ Trợ Khách Hàng</h3>
+            <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn qua điện thoại, email hoặc chat trực tuyến.</p>
+        </section>
+
+        <section class="rounded-video" id="myVideo">
+            <video autoplay loop muted playsinline class="background-video">
+                <source src="/media/J&T EXPRESS VN APP_ HƯỚNG DẪN TẠO ĐƠN HÀNG.mp4" type="video/mp4">
+            </video>
+        </section>
+
+        <section id="faq" class="mt-5">
+            <h3>Câu Hỏi Thường Gặp (FAQ)</h3>
+            <ul class="faq-list">
+                <li><strong>Thời gian giao hàng:</strong> 1–3 ngày</li>
+                <li><strong>Theo dõi đơn hàng:</strong> Có thể qua liên kết cung cấp.</li>
+            </ul>
+        </section>
+
+        <section id="customer-feedback" class="mt-5">
+            <h3>Phản Hồi Khách Hàng</h3>
+
+            <% if (status === 'success') { %>
+                <p style="color: green;">Phản hồi đã được gửi thành công!</p>
+            <% } else if (status === 'error') { %>
+                <p style="color: red;">Có lỗi xảy ra khi gửi phản hồi.</p>
+            <% } %>
+
+            <form method="POST" action="/feedback/send">
+                <input type="hidden" name="user_id" value="1">
+                <input type="hidden" name="order_id" value="123">
+
+                <input type="text" name="phonenumber" placeholder="Số điện thoại" required><br>
+
+                <label>Đánh giá:</label>
+                <select name="rating" required>
+                    <option value="5">5 - Rất hài lòng</option>
+                    <option value="4">4 - Hài lòng</option>
+                    <option value="3">3 - Bình thường</option>
+                    <option value="2">2 - Không hài lòng</option>
+                    <option value="1">1 - Rất tệ</option>
+                </select><br>
+
+                <textarea name="message" placeholder="Góp ý của bạn..." required></textarea><br>
+
+                <button type="submit">Gửi phản hồi</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Script tự cuộn -->
+    <script>
+        let scrolling = true;
+
+        function autoScroll() {
+            if (!scrolling) return;
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) return;
+
+            window.scrollBy(0, 2);
+            setTimeout(autoScroll, 20);
+        }
+
+        window.onload = autoScroll;
+
+        document.addEventListener("mousedown", function () {
+    scrolling = false;
+});
+
+    </script>
+
+    <!-- Script thu nhỏ video khi cuộn -->
+    <script>
+        let video = document.getElementById("myVideo");
+
+        window.addEventListener("scroll", function () {
+            let scrollY = window.scrollY;
+            let scale = Math.max(0.5, 1 - scrollY / 1000);
+            video.style.transform = `scale(${scale})`;
+        });
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+  <section id="contact" class="contact bg-dark text-light py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Liên Hệ Với Chúng Tôi</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h4>Thông tin liên hệ</h4>
+          <p><strong>Địa chỉ:</strong> 228 Minh Khai, Quận Hai Bà Trưng, Hà Nội</p>
+          <p><strong>Email:</strong> contact@j&thanoitmdt.com</p>
+          <p><strong>Điện thoại:</strong> +84 123 456 789</p>
+        </div>
+        <div class="col-md-6">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="social-icons d-flex flex-wrap gap-2">
+            <a href="https://www.facebook.com/lgoc.2209/" target="_blank" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-facebook"></i> Facebook
+            </a>
+            <a href="https://www.instagram.com/p.nqco/" target="_blank" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-instagram"></i> Instagram
+            </a>
+            <a href="https://jtexpress.vn/vi" target="_blank" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-youtube"></i> YouTube
+            </a>
+            <a href="mailto:contact@electrolux.com" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</footer>
+</body>
+</html>

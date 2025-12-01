@@ -1,0 +1,337 @@
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&T Express</title>
+
+<style>
+/* ===========================
+   🔥 J&T BRAND COLORS
+=========================== */
+:root {
+  --jt-red: #C40000;
+  --jt-yellow: #FFD600;
+  --white: #ffffff;
+}
+
+/* ===========================
+   🔥 NAVBAR
+=========================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--jt-red);
+  padding: 12px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+.logo {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* Menu desktop */
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  transition: .3s;
+}
+.menu li a:hover,
+.menu li a.active {
+  color: var(--jt-yellow);
+}
+
+/* Button login */
+.menu li a.login,
+.menu li a.signup {
+  background: var(--white);
+  color: var(--jt-red);
+  padding: 6px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===========================
+   🔥 MOBILE MENU SLIDE LEFT
+=========================== */
+@media(max-width:768px){
+  .hamburger { display: block; }
+
+  .menu {
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -260px; /* ẩn bên trái */
+    width: 240px;
+    height: 100%;
+    background: var(--jt-red);
+    padding-top: 70px;
+    gap: 15px;
+    transition: left .35s ease;
+    z-index: 999;
+  }
+
+  .menu.show {
+    left: 0; /* TRƯỢT TỪ TRÁI SANG */
+  }
+
+  .menu li {
+    text-align: center;
+  }
+}
+
+/* ===========================
+   🔥 MODAL FADE + SLIDE RIGHT
+=========================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.show {
+  background: rgba(0,0,0,0.55);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 390px;
+  background: white;
+  padding: 45px 25px 25px;
+  border-radius: 12px;
+  position: relative;
+  transform: translateX(80px);
+  opacity: 0;
+  transition: .4s ease;
+}
+
+/* SLIDE NGANG + FADE */
+.modal.show .modal-content {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Tabs */
+.tab-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tab-switch button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #ff8a8a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab-switch button.active {
+  background: var(--jt-red);
+  color: white;
+}
+
+/* Form */
+.form-container { display: none; }
+.form-container.active { display: block; }
+
+.form-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  background: var(--jt-red);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.form-container button:hover {
+  background: var(--jt-yellow);
+  color: var(--jt-red);
+}
+header {
+  display: block;  /* mặc định */
+  width: 100%;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="logo">J&T Express</div>
+
+    <div id="hamburger" class="hamburger">&#9776;</div>
+
+    <ul id="navMenu" class="menu">
+      <li><a href="/" class="<%= currentPage==='trangchu'?'active':'' %>">Trang chủ</a></li>
+      <li><a href="/gioithieu" class="<%= currentPage==='gioithieu'?'active':'' %>">Giới thiệu</a></li>
+      <li><a href="/dichvu" class="<%= currentPage==='dichvu'?'active':'' %>">Dịch vụ</a></li>
+      <li><a href="/lienhe" class="<%= currentPage==='lienhe'?'active':'' %>">Liên hệ</a></li>
+      <li><a href="/tuyendung" class="<%= currentPage==='tuyendung'?'active':'' %>">Tuyển dụng</a></li>
+
+      <% if(username){ %>
+        <li style="color:white;">👋 Xin chào, <%= username %></li>
+        <li><a href="/logout">Đăng xuất</a></li>
+      <% } else { %>
+        <li><a href="#" class="login">Đăng Nhập</a></li>
+        <li><a href="#" class="signup">Đăng Ký</a></li>
+      <% } %>
+    </ul>
+  </div>
+
+<!-- MODAL -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+
+    <div class="tab-switch">
+      <button id="loginTabBtn" class="active">Đăng Nhập</button>
+      <button id="signupTabBtn">Đăng Ký</button>
+    </div>
+
+    <div id="loginForm" class="form-container active">
+      <form action="/dangnhap" method="POST">
+        <input type="text" name="username" placeholder="Tên đăng nhập" required>
+        <input type="password" name="password" placeholder="Mật khẩu" required>
+        <button type="submit">Đăng nhập</button>
+      </form>
+    </div>
+
+    <div id="signupForm" class="form-container">
+      <form action="/dangki" method="POST">
+        <input type="text" name="username" placeholder="Tên đăng nhập" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Mật khẩu" required>
+        <input type="password" name="confirmPassword" placeholder="Xác nhận mật khẩu" required>
+        <button type="submit">Đăng ký</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const authModal = document.getElementById("authModal");
+const loginBtn = document.querySelector(".login");
+const signupBtn = document.querySelector(".signup");
+const closeBtn = document.querySelector(".close");
+
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const loginTabBtn = document.getElementById("loginTabBtn");
+const signupTabBtn = document.getElementById("signupTabBtn");
+
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+/* MENU SLIDE LEFT */
+hamburger.addEventListener("click", () => {
+  navMenu.classList.toggle("show");
+});
+
+/* Auto đóng menu khi mở modal */
+function closeMenu(){
+  navMenu.classList.remove("show");
+}
+
+/* Modal actions */
+function showLogin(){
+  loginForm.classList.add("active");
+  signupForm.classList.remove("active");
+  loginTabBtn.classList.add("active");
+  signupTabBtn.classList.remove("active");
+}
+
+function showSignup(){
+  signupForm.classList.add("active");
+  loginForm.classList.remove("active");
+  signupTabBtn.classList.add("active");
+  loginTabBtn.classList.remove("active");
+}
+
+loginBtn?.addEventListener("click", e=>{
+  e.preventDefault();
+  authModal.classList.add("show");
+  showLogin();
+  closeMenu();
+});
+
+signupBtn?.addEventListener("click", e=>{
+  e.preventDefault();
+  authModal.classList.add("show");
+  showSignup();
+  closeMenu();
+});
+
+closeBtn.addEventListener("click", ()=>{
+  authModal.classList.remove("show");
+});
+
+/* Tab switch events */
+loginTabBtn.addEventListener("click", showLogin);
+signupTabBtn.addEventListener("click", showSignup);
+
+window.addEventListener("click", (e)=>{
+  if(e.target === authModal){
+    authModal.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>
+ 
