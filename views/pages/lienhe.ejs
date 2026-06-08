@@ -37,26 +37,18 @@
         <section id="customer-feedback" class="mt-5">
             <h3>Phản Hồi Khách Hàng</h3>
 
-            <% if (status === 'success') { %>
-                <p style="color: green;">Phản hồi đã được gửi thành công!</p>
-            <% } else if (status === 'error') { %>
-                <p style="color: red;">Có lỗi xảy ra khi gửi phản hồi.</p>
-            <% } %>
+            <!-- THÔNG BÁO -->
+            <p id="feedbackMessage" style="display:none; color: green; font-weight: bold;"></p>
 
-            <form method="POST" action="/feedback/send">
+            <!-- FORM PHẢN HỒI -->
+            <form id="feedbackForm">
                 <input type="hidden" name="user_id" value="1">
                 <input type="hidden" name="order_id" value="123">
 
                 <input type="text" name="phonenumber" placeholder="Số điện thoại" required><br>
 
-                <label>Đánh giá:</label>
-                <select name="rating" required>
-                    <option value="5">5 - Rất hài lòng</option>
-                    <option value="4">4 - Hài lòng</option>
-                    <option value="3">3 - Bình thường</option>
-                    <option value="2">2 - Không hài lòng</option>
-                    <option value="1">1 - Rất tệ</option>
-                </select><br>
+                <label for="email"><b>Email:</b></label>
+                <input type="email" id="email" name="email" required><br>
 
                 <textarea name="message" placeholder="Góp ý của bạn..." required></textarea><br>
 
@@ -65,30 +57,43 @@
         </section>
     </div>
 
-    <!-- Script tự cuộn -->
+    <!-- SCRIPT FE -->
+    <script>
+        document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let phone = document.querySelector("input[name='phonenumber']").value;
+            let message = document.querySelector("textarea[name='message']").value;
+
+            if (!phone || !message) {
+                alert("Vui lòng điền đầy đủ thông tin!");
+                return;
+            }
+
+            const msg = document.getElementById("feedbackMessage");
+            msg.textContent = "Phản hồi đã được gửi thành công!";
+            msg.style.display = "block";
+
+            document.getElementById("feedbackForm").reset();
+        });
+    </script>
+
+    <!-- SCRIPT TỰ CUỘN -->
     <script>
         let scrolling = true;
-
         function autoScroll() {
             if (!scrolling) return;
             if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) return;
-
             window.scrollBy(0, 2);
             setTimeout(autoScroll, 20);
         }
-
         window.onload = autoScroll;
-
-        document.addEventListener("mousedown", function () {
-    scrolling = false;
-});
-
+        document.addEventListener("mousedown", () => scrolling = false);
     </script>
 
-    <!-- Script thu nhỏ video khi cuộn -->
+    <!-- SCRIPT THU NHỎ VIDEO -->
     <script>
         let video = document.getElementById("myVideo");
-
         window.addEventListener("scroll", function () {
             let scrollY = window.scrollY;
             let scale = Math.max(0.5, 1 - scrollY / 1000);
@@ -98,36 +103,36 @@
 
     <!-- FOOTER -->
     <footer>
-  <section id="contact" class="contact bg-dark text-light py-5">
-    <div class="container">
-      <h2 class="text-center mb-4">Liên Hệ Với Chúng Tôi</h2>
-      <div class="row">
-        <div class="col-md-6">
-          <h4>Thông tin liên hệ</h4>
-          <p><strong>Địa chỉ:</strong> 228 Minh Khai, Quận Hai Bà Trưng, Hà Nội</p>
-          <p><strong>Email:</strong> contact@j&thanoitmdt.com</p>
-          <p><strong>Điện thoại:</strong> +84 123 456 789</p>
-        </div>
-        <div class="col-md-6">
-          <h4>Kết nối với chúng tôi</h4>
-          <div class="social-icons d-flex flex-wrap gap-2">
-            <a href="https://www.facebook.com/lgoc.2209/" target="_blank" class="btn btn-outline-light btn-lg">
-              <i class="bi bi-facebook"></i> Facebook
-            </a>
-            <a href="https://www.instagram.com/p.nqco/" target="_blank" class="btn btn-outline-light btn-lg">
-              <i class="bi bi-instagram"></i> Instagram
-            </a>
-            <a href="https://jtexpress.vn/vi" target="_blank" class="btn btn-outline-light btn-lg">
-              <i class="bi bi-youtube"></i> YouTube
-            </a>
-            <a href="mailto:contact@electrolux.com" class="btn btn-outline-light btn-lg">
-              <i class="bi bi-envelope"></i> Email
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</footer>
+        <section id="contact" class="contact bg-dark text-light py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Liên Hệ Với Chúng Tôi</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>Thông tin liên hệ</h4>
+                        <p><strong>Địa chỉ:</strong> 228 Minh Khai, Quận Hai Bà Trưng, Hà Nội</p>
+                        <p><strong>Email:</strong> contact@j&thanoitmdt.com</p>
+                        <p><strong>Điện thoại:</strong> +84 123 456 789</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>Kết nối với chúng tôi</h4>
+                        <div class="social-icons d-flex flex-wrap gap-2">
+                            <a href="https://www.facebook.com/lgoc.2209/" target="_blank" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-facebook"></i> Facebook
+                            </a>
+                            <a href="https://www.instagram.com/p.nqco/" target="_blank" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-instagram"></i> Instagram
+                            </a>
+                            <a href="https://jtexpress.vn/vi" target="_blank" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-youtube"></i> YouTube
+                            </a>
+                            <a href="mailto:contact@electrolux.com" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-envelope"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </footer>
 </body>
 </html>
